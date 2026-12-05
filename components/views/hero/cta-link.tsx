@@ -4,13 +4,16 @@ import { useCallback, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowDown } from "lucide-react";
 import {
-  HERO_COPY,
   HERO_CTA_CONFIG,
   MEDIA_QUERIES,
   ROUTES,
+  TRANSLATIONS,
 } from "@/constant";
+import { scrollToTarget } from "@/lib/scroll";
+import { useLanguageStore } from "@/stores/language-store";
 
 export function CtaLink() {
+  const language = useLanguageStore((state) => state.language);
   const waveRef = useRef<SVGSVGElement>(null);
   const isHoveredRef = useRef(false);
   const isFocusedRef = useRef(false);
@@ -43,9 +46,15 @@ export function CtaLink() {
     };
   }, []);
 
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    scrollToTarget(ROUTES.workAnchor);
+  };
+
   return (
     <a
       href={ROUTES.workAnchor}
+      onClick={handleClick}
       onMouseEnter={() => {
         isHoveredRef.current = true;
         syncWave();
@@ -66,7 +75,7 @@ export function CtaLink() {
     >
       <span className="inline-flex flex-col items-stretch">
         <span className="font-secondary text-[1.25rem] leading-none tracking-[-0.01em]">
-          {HERO_COPY.ctaLabel}
+          {TRANSLATIONS[language].heroCta}
         </span>
         <span
           aria-hidden="true"

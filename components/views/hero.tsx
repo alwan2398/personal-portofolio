@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { HERO_COPY, SITE_NAME } from "@/constant";
+import { HERO_COPY, NAV_THEMES, SITE_NAME } from "@/constant";
 import { useCursorImage } from "@/hooks/use-cursor-image";
 import { useWeightProximity } from "@/hooks/use-weight-proximity";
 import { CtaLink } from "@/components/views/hero/cta-link";
@@ -22,6 +22,7 @@ export function Hero() {
   return (
     <section
       ref={heroRef}
+      data-nav-theme={NAV_THEMES.light}
       aria-label={SITE_NAME}
       className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-background px-4 pt-20 pb-12 text-graphite sm:px-8"
     >

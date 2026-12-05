@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, PT_Serif } from "next/font/google";
-import { SITE_METADATA } from "@/constant";
+import { Newsreader, Plus_Jakarta_Sans, PT_Serif } from "next/font/google";
+import { DEFAULT_LANGUAGE, SITE_METADATA } from "@/constant";
+import { AppChrome } from "@/components/layout/app-chrome";
 import { IntroGuard } from "@/components/layout/intro-guard";
-import { Navbar } from "@/components/layout/navbar";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -20,6 +20,12 @@ const ptSerif = PT_Serif({
   display: "swap",
 });
 
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: SITE_METADATA.title,
   description: SITE_METADATA.description,
@@ -28,15 +34,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${ptSerif.variable} h-full antialiased`}
+      lang={DEFAULT_LANGUAGE}
+      className={`${plusJakartaSans.variable} ${ptSerif.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-primary">
         <Suspense fallback={null}>
           <IntroGuard />
-          <Navbar />
+          <AppChrome />
         </Suspense>
-        {children}
+        <div data-page-wrapper className="flex min-h-full flex-1 flex-col">
+          {children}
+        </div>
       </body>
     </html>
   );

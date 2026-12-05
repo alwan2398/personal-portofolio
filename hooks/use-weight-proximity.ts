@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { HERO_WEIGHT_CONFIG, MEDIA_QUERIES } from "@/constant";
 import { useIntroStore } from "@/stores/intro-store";
+import { useMenuStore } from "@/stores/menu-store";
 
 gsap.registerPlugin(SplitText);
 
@@ -74,6 +75,12 @@ export function useWeightProximity({
     let isTickerActive = false;
 
     const onTick = () => {
+      if (useMenuStore.getState().isActive) {
+        for (const item of items) {
+          item.targetWeight = item.baseWeight;
+        }
+      }
+
       const dt = Math.min(
         gsap.ticker.deltaRatio(),
         HERO_WEIGHT_CONFIG.maxDeltaRatio
@@ -97,6 +104,8 @@ export function useWeightProximity({
     };
 
     const handleMouseMove = (event: MouseEvent) => {
+      if (useMenuStore.getState().isActive) return;
+
       const pointerX = event.clientX + window.scrollX;
       const pointerY = event.clientY + window.scrollY;
 

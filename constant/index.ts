@@ -1,12 +1,26 @@
 export const ROUTES = {
   home: "/",
   project: "/project",
+  aboutAnchor: "#about",
   workAnchor: "#work",
+  servicesAnchor: "#services",
+  contactAnchor: "#contact",
+  topTarget: "top",
 } as const;
 
 export const SECTION_IDS = {
+  about: "about",
   work: "work",
+  services: "services",
+  contact: "contact",
 } as const;
+
+export const NAV_THEMES = {
+  light: "light",
+  dark: "dark",
+} as const;
+
+export type NavTheme = (typeof NAV_THEMES)[keyof typeof NAV_THEMES];
 
 export const SITE_NAME = "Muhamad Alwan" as const;
 
@@ -24,14 +38,68 @@ export const INTRO_DESCRIPTION =
   "I build web, mobile, and AI products around real user needs." as const;
 
 export const INTRO_IMAGES = [
-  "/images/intro-1.webp",
-  "/images/intro-2.webp",
-  "/images/intro-3.webp",
-  "/images/intro-4.webp",
-  "/images/intro-5.webp",
+  "/images/intro-1.png",
+  "/images/intro-2.png",
+  "/images/intro-3.png",
+  "/images/intro-4.png",
+  "/images/intro-5.png",
 ] as const;
 
 export const INTRO_IMAGE_SIZES = "(max-width: 640px) 180px, 280px" as const;
+
+export const ICON_PATHS = {
+  github: "/icons/github-dark.svg",
+  instagram: "/icons/instagram-dark.svg",
+  linkedin: "/icons/linkedin-dark.svg",
+  threads: "/icons/threads.svg",
+  menu: "/icons/menu-dark.svg",
+  close: "/icons/close.svg",
+} as const;
+
+export const SOCIAL_LINKS = [
+  {
+    id: "github",
+    label: "GitHub",
+    ariaLabel: "GitHub profile",
+    // TODO: replace placeholder with real GitHub URL
+    href: "https://github.com/alwan2398",
+    icon: ICON_PATHS.github,
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    ariaLabel: "Instagram profile",
+    // TODO: replace placeholder with real Instagram URL
+    href: "https://www.instagram.com/alwan.balweel",
+    icon: ICON_PATHS.instagram,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    ariaLabel: "LinkedIn profile",
+    // TODO: replace placeholder with real LinkedIn URL
+    href: "https://www.linkedin.com/in/muhamad-alwan-sholeh-66ab7a330/",
+    icon: ICON_PATHS.linkedin,
+  },
+] as const;
+
+export const MOBILE_HEADER_SOCIAL = SOCIAL_LINKS[1];
+
+export const MOBILE_MENU_SOCIAL_LINKS = [
+  SOCIAL_LINKS[0],
+  {
+    id: "threads",
+    label: "Threads",
+    ariaLabel: "Threads profile",
+    // TODO: replace placeholder with real Threads URL
+    href: "https://www.threads.com/@alwan.balweel/",
+    icon: ICON_PATHS.threads,
+  },
+  SOCIAL_LINKS[2],
+] as const;
+
+// TODO: replace placeholder with real WhatsApp phone number
+export const WHATSAPP_URL = "https://wa.link/9487ur" as const;
 
 export const INTRO_EASE = {
   name: "hop",
@@ -114,11 +182,110 @@ export const MEDIA_QUERIES = {
   finePointerHover: "(hover: hover) and (pointer: fine)",
   desktopFinePointer:
     "(hover: hover) and (pointer: fine) and (min-width: 768px)",
+  desktopWidth: "(min-width: 768px)",
 } as const;
 
 export const KEYBOARD_KEYS = {
   escape: "Escape",
+  tab: "Tab",
 } as const;
+
+export const STORAGE_KEYS = {
+  language: "portfolio-language",
+} as const;
+
+export const LANGUAGES = ["id", "en"] as const;
+
+export type Language = (typeof LANGUAGES)[number];
+
+export const DEFAULT_LANGUAGE: Language = "id";
+
+export interface TranslationDictionary {
+  readonly introDescription: string;
+  readonly introSkip: string;
+  readonly introSkipAria: string;
+  readonly heroCta: string;
+  readonly navMenu: string;
+  readonly navClose: string;
+  readonly menuDialogAria: string;
+  readonly menuMain: {
+    readonly about: string;
+    readonly projects: string;
+    readonly services: string;
+  };
+  readonly menuSmall: {
+    readonly home: string;
+    readonly contact: string;
+    readonly whatsapp: string;
+  };
+  readonly languageToggleAria: string;
+  readonly copyright: string;
+  readonly sections: {
+    readonly about: string;
+    readonly work: string;
+    readonly services: string;
+    readonly contact: string;
+  };
+}
+
+export const TRANSLATIONS = {
+  id: {
+    introDescription:
+      "Membangun produk web, mobile, dan AI sesuai kebutuhan pengguna.",
+    introSkip: "Lewati",
+    introSkipAria: "Lewati animasi pembuka",
+    heroCta: "Karya Pilihan",
+    navMenu: "Menu",
+    navClose: "Tutup",
+    menuDialogAria: "Menu navigasi",
+    menuMain: {
+      about: "Tentang",
+      projects: "Proyek",
+      services: "Layanan",
+    },
+    menuSmall: {
+      home: "Beranda",
+      contact: "Kontak",
+      whatsapp: "WhatsApp",
+    },
+    languageToggleAria: "Pilih bahasa",
+    copyright: "© 2026 Muhamad Alwan",
+    sections: {
+      about: "Tentang",
+      work: "Proyek",
+      services: "Layanan",
+      contact: "Kontak",
+    },
+  },
+  en: {
+    introDescription:
+      "I build web, mobile, and AI products around real user needs.",
+    introSkip: "Skip",
+    introSkipAria: "Skip intro animation",
+    heroCta: "Selected Work",
+    navMenu: "Menu",
+    navClose: "Close",
+    menuDialogAria: "Navigation menu",
+    menuMain: {
+      about: "About",
+      projects: "Projects",
+      services: "Services",
+    },
+    menuSmall: {
+      home: "Home",
+      contact: "Contact",
+      whatsapp: "WhatsApp",
+    },
+    languageToggleAria: "Select language",
+    copyright: "© 2026 Muhamad Alwan",
+    sections: {
+      about: "About",
+      work: "Selected Work",
+      services: "Services",
+      contact: "Contact",
+    },
+  },
+} as const satisfies Record<Language, TranslationDictionary>;
 
 export const HERO_COPY = {
   subtitleLineOne: "Creative Frontend",
@@ -172,3 +339,45 @@ export const HERO_CTA_CONFIG = {
   arrowSize: 14,
   arrowStrokeWidth: 2.25,
 } as const;
+
+export const LENIS_CONFIG = {
+  lerp: 0.1,
+  scrollToDuration: 1.1,
+} as const;
+
+export const MENU_ANIMATION_CONFIG = {
+  duration: 1,
+  reducedDuration: 0.25,
+  ease: "power3.inOut",
+  reducedEase: "power2.out",
+  overlap: "-=0.8",
+  pageClosedScale: 0.5,
+  contentStartZ: -350,
+  perspectivePx: 1000,
+  desktopBlurPx: 10,
+  mobileBlurPx: 4,
+  rollDuration: 0.5,
+  rollEase: "power3.out",
+  rollStaggerAmount: 0.2,
+  dimmedOpacity: 0.3,
+  menuId: "fullscreen-menu",
+  pageWrapperSelector: "[data-page-wrapper]",
+  navThemeAttr: "data-nav-theme",
+} as const;
+
+export const MENU_MAIN_LINKS = [
+  { id: "about", key: "about", target: ROUTES.aboutAnchor },
+  { id: "projects", key: "projects", target: ROUTES.workAnchor },
+  { id: "services", key: "services", target: ROUTES.servicesAnchor },
+] as const;
+
+export const MENU_SMALL_LINKS = [
+  { id: "home", key: "home", target: ROUTES.topTarget, external: false },
+  {
+    id: "contact",
+    key: "contact",
+    target: ROUTES.contactAnchor,
+    external: false,
+  },
+  { id: "whatsapp", key: "whatsapp", target: WHATSAPP_URL, external: true },
+] as const;

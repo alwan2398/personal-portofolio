@@ -17,6 +17,7 @@
   --color-foreground: var(--foreground);
   --font-primary: var(--font-plus-jakarta);
   --font-secondary: var(--font-pt-serif);
+  --font-display-serif: var(--font-newsreader);
   --font-sans: var(--font-plus-jakarta);
   --font-serif: var(--font-pt-serif);
   --font-heading: var(--font-plus-jakarta);

@@ -9,6 +9,7 @@ import {
 import gsap from "gsap";
 import { HERO_CURSOR_CONFIG, INTRO_IMAGES, MEDIA_QUERIES } from "@/constant";
 import { useIntroStore } from "@/stores/intro-store";
+import { useMenuStore } from "@/stores/menu-store";
 
 interface UseCursorImageOptions {
   containerRef: RefObject<HTMLElement | null>;
@@ -44,6 +45,7 @@ export function useCursorImage({
   cardRef,
 }: UseCursorImageOptions) {
   const hasPlayed = useIntroStore((state) => state.hasPlayed);
+  const isMenuActive = useMenuStore((state) => state.isActive);
   const isEnabled = useSyncExternalStore(
     subscribeCursorEligibility,
     getCursorEligibilitySnapshot,
@@ -52,7 +54,7 @@ export function useCursorImage({
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    if (!isEnabled || !hasPlayed) return;
+    if (!isEnabled || !hasPlayed || isMenuActive) return;
 
     const container = containerRef.current;
     const card = cardRef.current;
@@ -149,8 +151,9 @@ export function useCursorImage({
       container.removeEventListener("mousemove", handleMouseMove);
       container.removeEventListener("mouseleave", handleMouseLeave);
       gsap.killTweensOf(card);
+      gsap.set(card, { autoAlpha: 0, scale: HERO_CURSOR_CONFIG.hiddenScale });
     };
-  }, [isEnabled, hasPlayed, containerRef, cardRef]);
+  }, [isEnabled, hasPlayed, isMenuActive, containerRef, cardRef]);
 
   return { activeIndex, isEnabled };
 }

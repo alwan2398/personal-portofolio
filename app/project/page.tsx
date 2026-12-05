@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { PROJECT_COPY, ROUTES } from "@/constant";
+import { NAV_THEMES, PROJECT_COPY, ROUTES } from "@/constant";
 
 export default function ProjectPage() {
   return (
-    <main className="flex min-h-[100svh] w-full flex-col items-center justify-center gap-6 bg-background px-6 pt-20 text-center text-foreground">
+    <main
+      data-nav-theme={NAV_THEMES.light}
+      className="flex min-h-[100svh] w-full flex-col items-center justify-center gap-6 bg-background px-6 pt-20 text-center text-foreground"
+    >
       <div className="flex max-w-md flex-col items-center gap-3">
         <h1 className="font-primary text-3xl font-bold tracking-tight text-graphite sm:text-4xl">
           {PROJECT_COPY.heading}

@@ -27,6 +27,7 @@ export interface IntroTimelineRefs {
   nameRef: RefObject<HTMLParagraphElement | null>;
   descRef: RefObject<HTMLParagraphElement | null>;
   skipRef: RefObject<HTMLButtonElement | null>;
+  description: string;
 }
 
 interface MonogramTargets {
@@ -113,6 +114,7 @@ export function useIntroTimeline(refs: IntroTimelineRefs) {
 
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const splitsRef = useRef<SplitText[]>([]);
+  const elapsedRef = useRef(0);
 
   const handleSkip = useCallback(() => {
     timelineRef.current?.kill();
@@ -158,7 +160,10 @@ export function useIntroTimeline(refs: IntroTimelineRefs) {
 
   useGSAP(
     () => {
-      if (hasPlayed) return;
+      if (hasPlayed) {
+        elapsedRef.current = 0;
+        return;
+      }
 
       if (window.matchMedia(MEDIA_QUERIES.reducedMotion).matches) {
         markPlayed();
@@ -465,7 +470,7 @@ export function useIntroTimeline(refs: IntroTimelineRefs) {
         : Promise.resolve();
       void fontsReady.then(() => {
         if (!cancelled) {
-          buildTimeline(0);
+          buildTimeline(elapsedRef.current);
         }
       });
 
@@ -493,6 +498,9 @@ export function useIntroTimeline(refs: IntroTimelineRefs) {
 
       return () => {
         cancelled = true;
+        if (timelineRef.current) {
+          elapsedRef.current = timelineRef.current.time();
+        }
         if (resizeTimer !== null) {
           window.clearTimeout(resizeTimer);
         }
@@ -500,7 +508,11 @@ export function useIntroTimeline(refs: IntroTimelineRefs) {
         cleanupSplitsAndTimeline();
       };
     },
-    { scope: refs.containerRef, dependencies: [hasPlayed], revertOnUpdate: true }
+    {
+      scope: refs.containerRef,
+      dependencies: [hasPlayed, refs.description],
+      revertOnUpdate: true,
+    }
   );
 
   return { hasPlayed, handleSkip };

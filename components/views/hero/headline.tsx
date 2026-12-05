@@ -1,12 +1,5 @@
 import { type RefObject } from "react";
-import { Newsreader } from "next/font/google";
 import { HERO_COPY, HERO_WEIGHT_CONFIG } from "@/constant";
-import { cn } from "@/lib/utils";
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  display: "swap",
-});
 
 interface HeadlineProps {
   headlineRef: RefObject<HTMLHeadingElement | null>;
@@ -50,10 +43,7 @@ export function Headline({ headlineRef }: HeadlineProps) {
             <span
               data-headline-segment
               data-weight-base={HERO_WEIGHT_CONFIG.lightWeight}
-              className={cn(
-                newsreader.className,
-                "whitespace-nowrap font-extralight"
-              )}
+              className="whitespace-nowrap font-display-serif font-extralight"
             >
               {HERO_COPY.wordJust}
             </span>
@@ -61,10 +51,7 @@ export function Headline({ headlineRef }: HeadlineProps) {
           <span
             data-headline-segment
             data-weight-base={HERO_WEIGHT_CONFIG.lightWeight}
-            className={cn(
-              newsreader.className,
-              "whitespace-nowrap font-extralight"
-            )}
+            className="whitespace-nowrap font-display-serif font-extralight"
           >
             {HERO_COPY.wordPages}
           </span>
