@@ -57,7 +57,7 @@ export function FullscreenMenu() {
   const canRoll = useSyncExternalStore(
     subscribeRollEligibility,
     getRollEligibilitySnapshot,
-    getRollEligibilityServerSnapshot
+    getRollEligibilityServerSnapshot,
   );
 
   useMenuTimeline({ backdropRef, overlayRef, contentRef });
@@ -68,7 +68,7 @@ export function FullscreenMenu() {
       setPendingTarget(target);
       closeMenu();
     },
-    [setPendingTarget, closeMenu]
+    [setPendingTarget, closeMenu],
   );
 
   const t = TRANSLATIONS[language];
@@ -96,7 +96,7 @@ export function FullscreenMenu() {
         <div
           ref={contentRef}
           data-menu-content
-          className="flex min-h-[100svh] w-full flex-col items-center justify-between gap-6 px-6 pt-20 pb-6 text-background md:px-10 md:pt-24 md:pb-8 [@media(max-height:560px)]:gap-3 [@media(max-height:560px)]:pt-16 [@media(max-height:560px)]:pb-4"
+          className="flex min-h-svh w-full flex-col items-center justify-between gap-6 px-6 pt-20 pb-6 text-background md:px-10 md:pt-24 md:pb-8 [@media(max-height:560px)]:gap-3 [@media(max-height:560px)]:pt-16 [@media(max-height:560px)]:pb-4"
           style={{ transformStyle: "preserve-3d" }}
         >
           <div className="flex flex-1 flex-col items-center justify-center gap-6 md:gap-8 [@media(max-height:560px)]:gap-2.5">
@@ -184,7 +184,7 @@ export function FullscreenMenu() {
                       "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md px-3 text-xs font-medium uppercase tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background",
                       isSelected
                         ? "bg-background text-graphite"
-                        : "border border-background/35 text-background hover:border-background"
+                        : "border border-background/35 text-background hover:border-background",
                     )}
                   >
                     {lang.toUpperCase()}

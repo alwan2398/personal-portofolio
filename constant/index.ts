@@ -38,11 +38,11 @@ export const INTRO_DESCRIPTION =
   "I build web, mobile, and AI products around real user needs." as const;
 
 export const INTRO_IMAGES = [
-  "/images/intro-1.png",
-  "/images/intro-2.png",
-  "/images/intro-3.png",
-  "/images/intro-4.png",
-  "/images/intro-5.png",
+  "/images/intro-1.webp",
+  "/images/intro-2.webp",
+  "/images/intro-3.webp",
+  "/images/intro-4.webp",
+  "/images/intro-5.webp",
 ] as const;
 
 export const INTRO_IMAGE_SIZES = "(max-width: 640px) 180px, 280px" as const;
@@ -226,6 +226,10 @@ export interface TranslationDictionary {
     readonly services: string;
     readonly contact: string;
   };
+  readonly aboutLetter: {
+    readonly photoAlt: string;
+    readonly paragraphs: readonly [string, string, string, string];
+  };
 }
 
 export const TRANSLATIONS = {
@@ -256,6 +260,15 @@ export const TRANSLATIONS = {
       services: "Layanan",
       contact: "Kontak",
     },
+    aboutLetter: {
+      photoAlt: "Foto potret Muhamad Alwan Sholeh",
+      paragraphs: [
+        "Software yang baik seharusnya terasa mudah dipakai, meski logika di baliknya rumit. Saya Muhamad Alwan Sholeh, Software Developer di Bekasi yang membangun aplikasi web, mobile, dan berbasis AI. Saya mengerjakannya secara utuh, dari antarmuka responsif dan integrasi API sampai database, autentikasi, dan AI chat.",
+        "Saya memulai sebagai Frontend Developer Intern di ZES Agency, menyempurnakan antarmuka dengan React.js, Next.js, dan Tailwind CSS. Setelah itu saya mengerjakan proyek web dan mobile mandiri dengan React Native dan Flutter. Kini saya freelance mengerjakan aplikasi client dari awal sampai deployment, termasuk CRUD dan database.",
+        "Belakangan saya fokus memadukan product engineering dengan AI. Saya membangun Winkly, aplikasi AI companion dengan React Native, Expo, dan Convex, yang dirilis sebagai APK Android. Saya juga sedang kuliah di Universitas Terbuka, jurusan Sistem Informasi.",
+        "Saya selalu lebih suka membangun daripada sekadar membicarakannya. Setiap proyek adalah kesempatan menyelesaikan masalah nyata dengan rapi dan memberi pengalaman yang lebih baik bagi pengguna. Untuk kode yang matang dan produk yang tahan lama.",
+      ],
+    },
   },
   en: {
     introDescription:
@@ -283,6 +296,15 @@ export const TRANSLATIONS = {
       work: "Selected Work",
       services: "Services",
       contact: "Contact",
+    },
+    aboutLetter: {
+      photoAlt: "Portrait of Muhamad Alwan Sholeh",
+      paragraphs: [
+        "Good software should feel effortless to use, even when the logic behind it is complex. I am Muhamad Alwan Sholeh, a Software Developer in Bekasi building web, mobile, and AI-powered applications. I handle the full build, from responsive interfaces and API integrations to databases, authentication, and AI chat.",
+        "I started as a Frontend Developer Intern at ZES Agency, refining interfaces with React.js, Next.js, and Tailwind CSS. Since then, I have worked on independent web and mobile projects with React Native and Flutter. Today, I freelance on end-to-end client apps, covering CRUD, databases, and deployment.",
+        "Lately, I have focused on combining product engineering with AI. I built Winkly, an AI companion app using React Native, Expo, and Convex, shipping it as an Android APK. I am also studying Information Systems at Universitas Terbuka.",
+        "I have always preferred building over talking about it. Every project is a chance to solve a real problem cleanly and craft a better experience for the user. Here is to thoughtful code and products built to last.",
+      ],
     },
   },
 } as const satisfies Record<Language, TranslationDictionary>;
@@ -381,3 +403,33 @@ export const MENU_SMALL_LINKS = [
   },
   { id: "whatsapp", key: "whatsapp", target: WHATSAPP_URL, external: true },
 ] as const;
+
+
+export const ABOUT_COPY = {
+  headlineAria: "A quick look at who I am",
+  headlineLines: ["A QUICK", "LOOK AT", "WHO I AM"],
+  signatureName: "Muhamad Alwan Sholeh",
+  signatureRole: "Software Developer",
+  photoSrc: "/images/intro-3.webp",
+  photoSizes: "88px",
+} as const;
+
+export const ABOUT_LETTER_CONFIG = {
+  panelCount: 3,
+  perspectivePx: 1600,
+  foldedAngleDeg: -180,
+  openAngleDeg: 0,
+  middleFoldedZ: -4,
+  bottomFoldedZ: -2,
+  openZ: 0,
+  foldedShadeOpacity: 0.28,
+  openShadeOpacity: 0,
+  unfoldDuration: 0.75,
+  unfoldEase: "power2.inOut",
+  triggerStart: "top 75%",
+  resizeDebounceMs: 120,
+  paperGrainDataUri:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")",
+  creaseGradient:
+    "linear-gradient(to bottom, rgba(26, 26, 30, 0.1) 0%, rgba(26, 26, 30, 0.03) 38%, rgba(255, 255, 255, 0.9) 58%, rgba(255, 255, 255, 0) 100%)",
+} as const;
