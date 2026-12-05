@@ -13,14 +13,20 @@ import { ABOUT_LETTER_CONFIG, MEDIA_QUERIES, type Language } from "@/constant";
 
 gsap.registerPlugin(ScrollTrigger);
 
+type FoldLabel =
+  (typeof ABOUT_LETTER_CONFIG.labels)[keyof typeof ABOUT_LETTER_CONFIG.labels];
+
 interface UseLetterUnfoldOptions {
+  letterRef: RefObject<HTMLElement | null>;
   measureRef: RefObject<HTMLDivElement | null>;
-  crease1Ref: RefObject<HTMLDivElement | null>;
-  crease2Ref: RefObject<HTMLDivElement | null>;
+  stageRef: RefObject<HTMLDivElement | null>;
+  shadowRef: RefObject<HTMLDivElement | null>;
   middlePanelRef: RefObject<HTMLDivElement | null>;
   bottomPanelRef: RefObject<HTMLDivElement | null>;
-  middleShadeRef: RefObject<HTMLDivElement | null>;
-  bottomShadeRef: RefObject<HTMLDivElement | null>;
+  middleFrontShadeRef: RefObject<HTMLDivElement | null>;
+  middleBackShadeRef: RefObject<HTMLDivElement | null>;
+  bottomFrontShadeRef: RefObject<HTMLDivElement | null>;
+  bottomBackShadeRef: RefObject<HTMLDivElement | null>;
   language: Language;
 }
 
@@ -39,13 +45,16 @@ function getReducedMotionServerSnapshot() {
 }
 
 export function useLetterUnfold({
+  letterRef,
   measureRef,
-  crease1Ref,
-  crease2Ref,
+  stageRef,
+  shadowRef,
   middlePanelRef,
   bottomPanelRef,
-  middleShadeRef,
-  bottomShadeRef,
+  middleFrontShadeRef,
+  middleBackShadeRef,
+  bottomFrontShadeRef,
+  bottomBackShadeRef,
   language,
 }: UseLetterUnfoldOptions) {
   const isReducedMotion = useSyncExternalStore(
@@ -118,25 +127,41 @@ export function useLetterUnfold({
   useEffect(() => {
     if (isReducedMotion || panelHeight <= 0) return;
 
-    const crease1El = crease1Ref.current;
-    const crease2El = crease2Ref.current;
+    const letterEl = letterRef.current;
+    const stageEl = stageRef.current;
+    const shadowEl = shadowRef.current;
     const middlePanel = middlePanelRef.current;
     const bottomPanel = bottomPanelRef.current;
-    const middleShade = middleShadeRef.current;
-    const bottomShade = bottomShadeRef.current;
+    const middleFrontShade = middleFrontShadeRef.current;
+    const middleBackShade = middleBackShadeRef.current;
+    const bottomFrontShade = bottomFrontShadeRef.current;
+    const bottomBackShade = bottomBackShadeRef.current;
 
     if (
-      !crease1El ||
-      !crease2El ||
+      !letterEl ||
+      !stageEl ||
+      !shadowEl ||
       !middlePanel ||
       !bottomPanel ||
-      !middleShade ||
-      !bottomShade
+      !middleFrontShade ||
+      !middleBackShade ||
+      !bottomFrontShade ||
+      !bottomBackShade
     ) {
       return;
     }
 
-    // Offset folded panels along negative Z so nested panels stay strictly behind Panel 1.
+    const middleShades = [middleFrontShade, middleBackShade];
+    const bottomShades = [bottomFrontShade, bottomBackShade];
+    const halfDuration = ABOUT_LETTER_CONFIG.unfoldDuration / 2;
+    const segmentDuration = ABOUT_LETTER_CONFIG.unfoldDuration;
+
+    // Positive Z offsets stack the closed C-fold front-to-back: middle (+6), bottom (+3), top (0).
+    gsap.set(stageEl, { rotateZ: ABOUT_LETTER_CONFIG.closedTiltDeg });
+    gsap.set(shadowEl, {
+      height: panelHeight,
+      z: ABOUT_LETTER_CONFIG.shadowZ,
+    });
     gsap.set(middlePanel, {
       rotateX: ABOUT_LETTER_CONFIG.foldedAngleDeg,
       z: ABOUT_LETTER_CONFIG.middleFoldedZ,
@@ -145,101 +170,167 @@ export function useLetterUnfold({
       rotateX: ABOUT_LETTER_CONFIG.foldedAngleDeg,
       z: ABOUT_LETTER_CONFIG.bottomFoldedZ,
     });
-    gsap.set([middleShade, bottomShade], {
-      opacity: ABOUT_LETTER_CONFIG.foldedShadeOpacity,
+    gsap.set([...middleShades, ...bottomShades], {
+      opacity: ABOUT_LETTER_CONFIG.flatShadeOpacity,
     });
 
-    const fold1Tl = gsap.timeline({ paused: true });
-    fold1Tl
+    const masterTl = gsap.timeline({ paused: true });
+
+    masterTl
+      .addLabel(ABOUT_LETTER_CONFIG.labels.closed, 0)
       .to(
         middlePanel,
         {
           rotateX: ABOUT_LETTER_CONFIG.openAngleDeg,
           z: ABOUT_LETTER_CONFIG.openZ,
-          duration: ABOUT_LETTER_CONFIG.unfoldDuration,
+          duration: segmentDuration,
           ease: ABOUT_LETTER_CONFIG.unfoldEase,
         },
         0
       )
       .to(
-        middleShade,
+        stageEl,
         {
-          opacity: ABOUT_LETTER_CONFIG.openShadeOpacity,
-          duration: ABOUT_LETTER_CONFIG.unfoldDuration,
+          rotateZ: ABOUT_LETTER_CONFIG.halfTiltDeg,
+          duration: segmentDuration,
           ease: ABOUT_LETTER_CONFIG.unfoldEase,
         },
         0
-      );
-
-    const fold2Tl = gsap.timeline({ paused: true });
-    fold2Tl
+      )
+      .to(
+        shadowEl,
+        {
+          height: panelHeight * 2,
+          duration: segmentDuration,
+          ease: ABOUT_LETTER_CONFIG.unfoldEase,
+        },
+        0
+      )
+      .to(
+        middleShades,
+        {
+          opacity: ABOUT_LETTER_CONFIG.peakShadeOpacity,
+          duration: halfDuration,
+          ease: "power1.in",
+        },
+        0
+      )
+      .to(
+        middleShades,
+        {
+          opacity: ABOUT_LETTER_CONFIG.flatShadeOpacity,
+          duration: halfDuration,
+          ease: "power1.out",
+        },
+        halfDuration
+      )
+      .addLabel(ABOUT_LETTER_CONFIG.labels.half, segmentDuration)
       .to(
         bottomPanel,
         {
           rotateX: ABOUT_LETTER_CONFIG.openAngleDeg,
           z: ABOUT_LETTER_CONFIG.openZ,
-          duration: ABOUT_LETTER_CONFIG.unfoldDuration,
+          duration: segmentDuration,
           ease: ABOUT_LETTER_CONFIG.unfoldEase,
         },
-        0
+        segmentDuration
       )
       .to(
-        bottomShade,
+        stageEl,
         {
-          opacity: ABOUT_LETTER_CONFIG.openShadeOpacity,
-          duration: ABOUT_LETTER_CONFIG.unfoldDuration,
+          rotateZ: ABOUT_LETTER_CONFIG.openTiltDeg,
+          duration: segmentDuration,
           ease: ABOUT_LETTER_CONFIG.unfoldEase,
         },
-        0
-      );
+        segmentDuration
+      )
+      .to(
+        shadowEl,
+        {
+          height: panelHeight * ABOUT_LETTER_CONFIG.panelCount,
+          duration: segmentDuration,
+          ease: ABOUT_LETTER_CONFIG.unfoldEase,
+        },
+        segmentDuration
+      )
+      .to(
+        bottomShades,
+        {
+          opacity: ABOUT_LETTER_CONFIG.peakShadeOpacity,
+          duration: halfDuration,
+          ease: "power1.in",
+        },
+        segmentDuration
+      )
+      .to(
+        bottomShades,
+        {
+          opacity: ABOUT_LETTER_CONFIG.flatShadeOpacity,
+          duration: halfDuration,
+          ease: "power1.out",
+        },
+        segmentDuration + halfDuration
+      )
+      .addLabel(ABOUT_LETTER_CONFIG.labels.open, segmentDuration * 2);
+
+    let activeTween: gsap.core.Tween | null = null;
+    const goToState = (label: FoldLabel) => {
+      activeTween?.kill();
+      activeTween = masterTl.tweenTo(label, { ease: "none" });
+    };
 
     const trigger1 = ScrollTrigger.create({
-      trigger: crease1El,
-      start: ABOUT_LETTER_CONFIG.triggerStart,
-      onEnter: () => fold1Tl.play(),
-      onLeaveBack: () => fold1Tl.reverse(),
+      trigger: letterEl,
+      start: ABOUT_LETTER_CONFIG.state1Start,
+      onEnter: () => goToState(ABOUT_LETTER_CONFIG.labels.half),
+      onLeaveBack: () => goToState(ABOUT_LETTER_CONFIG.labels.closed),
     });
 
     const trigger2 = ScrollTrigger.create({
-      trigger: crease2El,
-      start: ABOUT_LETTER_CONFIG.triggerStart,
-      onEnter: () => fold2Tl.play(),
-      onLeaveBack: () => fold2Tl.reverse(),
+      trigger: letterEl,
+      start: ABOUT_LETTER_CONFIG.state2Start,
+      onEnter: () => goToState(ABOUT_LETTER_CONFIG.labels.open),
+      onLeaveBack: () => goToState(ABOUT_LETTER_CONFIG.labels.half),
     });
 
     ScrollTrigger.refresh();
 
-    if (
-      trigger1.progress > 0 ||
-      crease1El.getBoundingClientRect().top <= window.innerHeight * 0.75
-    ) {
-      fold1Tl.progress(1);
-    }
-
+    const letterTop = letterEl.getBoundingClientRect().top;
     if (
       trigger2.progress > 0 ||
-      crease2El.getBoundingClientRect().top <= window.innerHeight * 0.75
+      letterTop <= window.innerHeight * ABOUT_LETTER_CONFIG.state2ViewportRatio
     ) {
-      fold2Tl.progress(1);
+      masterTl.seek(ABOUT_LETTER_CONFIG.labels.open);
+    } else if (
+      trigger1.progress > 0 ||
+      letterTop <= window.innerHeight * ABOUT_LETTER_CONFIG.state1ViewportRatio
+    ) {
+      masterTl.seek(ABOUT_LETTER_CONFIG.labels.half);
+    } else {
+      masterTl.seek(ABOUT_LETTER_CONFIG.labels.closed);
     }
 
     return () => {
+      activeTween?.kill();
       trigger1.kill();
       trigger2.kill();
-      fold1Tl.kill();
-      fold2Tl.kill();
-      gsap.set([middlePanel, bottomPanel], { clearProps: "transform" });
-      gsap.set([middleShade, bottomShade], { clearProps: "opacity" });
+      masterTl.kill();
+      gsap.set([stageEl, middlePanel, bottomPanel], { clearProps: "transform" });
+      gsap.set(shadowEl, { clearProps: "height,transform" });
+      gsap.set([...middleShades, ...bottomShades], { clearProps: "opacity" });
     };
   }, [
     isReducedMotion,
     panelHeight,
-    crease1Ref,
-    crease2Ref,
+    letterRef,
+    stageRef,
+    shadowRef,
     middlePanelRef,
     bottomPanelRef,
-    middleShadeRef,
-    bottomShadeRef,
+    middleFrontShadeRef,
+    middleBackShadeRef,
+    bottomFrontShadeRef,
+    bottomBackShadeRef,
   ]);
 
   return {

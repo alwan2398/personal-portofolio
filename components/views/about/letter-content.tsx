@@ -16,14 +16,14 @@ export function LetterContent({
 
   return (
     <div className="flex w-full flex-col items-center px-6 py-10 text-graphite sm:px-12 sm:py-14">
-      <div className="relative h-20 w-20 overflow-hidden rounded-full sm:h-[88px] sm:w-[88px]">
+      <div className="relative h-20 w-20 overflow-hidden rounded-full sm:h-22 sm:w-22">
         <Image
           src={ABOUT_COPY.photoSrc}
           alt={decorative ? "" : photoAlt}
           fill
           sizes={ABOUT_COPY.photoSizes}
           onLoad={onImageLoad}
-          className="object-cover"
+          className="object-cover object-top"
         />
       </div>
 
