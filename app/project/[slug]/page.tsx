@@ -30,7 +30,7 @@ async function ProjectDetailHeader({
   return (
     <div className="flex max-w-md flex-col items-center gap-2">
       <span className="font-primary text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
-        {project.category}
+        {project.type[DEFAULT_LANGUAGE]}
       </span>
       <h1 className="font-primary text-3xl font-extrabold tracking-tight text-graphite sm:text-5xl">
         {project.nameLineOne}{" "}

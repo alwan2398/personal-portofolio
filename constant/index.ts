@@ -232,7 +232,7 @@ export interface TranslationDictionary {
   };
   readonly work: {
     readonly subtitle: string;
-    readonly viewProject: string;
+    readonly viewProjectPrefix: string;
     readonly backToWork: string;
     readonly detailPlaceholder: string;
   };
@@ -277,7 +277,7 @@ export const TRANSLATIONS = {
     },
     work: {
       subtitle: "Tiga produk, dibangun dari awal sampai jadi.",
-      viewProject: "Lihat Proyek",
+      viewProjectPrefix: "Lihat proyek",
       backToWork: "Kembali ke Karya Pilihan",
       detailPlaceholder: "Studi kasus proyek ini belum dipublikasikan.",
     },
@@ -320,7 +320,7 @@ export const TRANSLATIONS = {
     },
     work: {
       subtitle: "Three products, built end to end.",
-      viewProject: "View Project",
+      viewProjectPrefix: "View project",
       backToWork: "Back to Selected Work",
       detailPlaceholder: "This project case study is not published yet.",
     },
@@ -466,30 +466,91 @@ export const ABOUT_LETTER_CONFIG = {
 export const PROJECTS = [
   {
     slug: "volcut-barbershop",
-    nameLineOne: "Volcut",
-    nameLineTwo: "Barbershop",
-    category: "Landing Page",
+    nameLineOne: "Volcut Barbershop",
+    nameLineTwo: "Modern Website",
     coverSrc: "/projects/volcut.webp",
-    coverAlt: "Volcut Barbershop landing page preview",
-    initial: "V",
+    coverAlt: {
+      en: "Volcut Barbershop landing page showcase",
+      id: "Tampilan landing page Volcut Barbershop",
+    },
+    type: {
+      en: "Landing Page",
+      id: "Landing Page",
+    },
+    features: {
+      en: ["Online Booking CTA", "Services & Pricing", "Gallery & Location"],
+      id: ["CTA Booking Online", "Layanan & Harga", "Galeri & Lokasi"],
+    },
+    paragraphs: {
+      en: [
+        "A modern landing page for Volcut Barbershop that presents its services, pricing, and character in one clear scroll. Visitors can go from first look to booking without friction.",
+        "I handled the design and development, from layout and animation to responsive behavior and deployment. The result is a fast, mobile-first site built to make the shop easy to find and book.",
+      ],
+      id: [
+        "Landing page modern untuk Volcut Barbershop yang menampilkan layanan, harga, dan karakter barbershop dalam satu alur scroll yang jelas. Pengunjung bisa langsung dari melihat sampai melakukan booking tanpa hambatan.",
+        "Saya mengerjakan desain dan pengembangannya, dari tata letak dan animasi sampai perilaku responsif dan deployment. Hasilnya situs yang cepat dan mobile-first, dibuat agar barbershop mudah ditemukan dan dipesan.",
+      ],
+    },
   },
   {
     slug: "love-ai",
     nameLineOne: "Love AI",
     nameLineTwo: "Chat Companion",
-    category: "Web App",
     coverSrc: "/projects/love-ai.webp",
-    coverAlt: "Love AI web application preview",
-    initial: "L",
+    coverAlt: {
+      en: "Love AI web chat companion application showcase",
+      id: "Tampilan aplikasi web teman chat Love AI",
+    },
+    type: {
+      en: "SaaS Application",
+      id: "Aplikasi SaaS",
+    },
+    features: {
+      en: [
+        "AI Chat Companion",
+        "Authentication & Profiles",
+        "Conversation History",
+      ],
+      id: ["Teman Chat AI", "Autentikasi & Profil", "Riwayat Percakapan"],
+    },
+    paragraphs: {
+      en: [
+        "A web-based AI chat companion built for natural, ongoing conversations. Users sign in, continue chats across sessions, and return to a companion that feels consistent.",
+        "I built the full stack, from the chat interface and authentication to the database and AI integration. The focus was a simple interface with reliable behavior behind it.",
+      ],
+      id: [
+        "Teman chat AI berbasis web untuk percakapan yang natural dan berkelanjutan. Pengguna masuk, melanjutkan obrolan lintas sesi, dan kembali ke teman yang terasa konsisten.",
+        "Saya membangun full stack-nya, dari antarmuka chat dan autentikasi sampai database dan integrasi AI. Fokusnya antarmuka yang sederhana dengan perilaku yang andal di baliknya.",
+      ],
+    },
   },
   {
     slug: "winkly-ai",
-    nameLineOne: "Winkly AI",
-    nameLineTwo: "Chatting App",
-    category: "Mobile App",
+    nameLineOne: "Winkly App",
+    nameLineTwo: "AI Companion App",
     coverSrc: "/projects/winkly.webp",
-    coverAlt: "Winkly AI mobile application preview",
-    initial: "W",
+    coverAlt: {
+      en: "Winkly AI Android companion mobile application showcase",
+      id: "Tampilan aplikasi mobile Android teman chat Winkly AI",
+    },
+    type: {
+      en: "Mobile Application",
+      id: "Aplikasi Mobile",
+    },
+    features: {
+      en: ["AI Companion Chat", "Realtime Sync", "Android APK Release"],
+      id: ["Chat Teman AI", "Sinkronisasi Realtime", "Rilis APK Android"],
+    },
+    paragraphs: {
+      en: [
+        "An AI companion app for Android that makes everyday conversation feel personal and effortless. Realtime sync keeps every chat instant and consistent.",
+        "I built it end to end with React Native, Expo, and Convex, and shipped it as an Android APK.",
+      ],
+      id: [
+        "Aplikasi teman AI untuk Android yang membuat percakapan sehari-hari terasa personal dan mudah. Sinkronisasi realtime menjaga setiap chat tetap instan dan konsisten.",
+        "Saya membangunnya dari awal sampai akhir dengan React Native, Expo, dan Convex, lalu merilisnya sebagai APK Android.",
+      ],
+    },
   },
 ] as const;
 
@@ -497,55 +558,52 @@ export type ProjectItem = (typeof PROJECTS)[number];
 
 export const WORK_COPY = {
   heading: "Selected Work",
-  coverSizes: "(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw",
-  buttonIconSize: 15,
-  buttonIconStrokeWidth: 2,
+  coverSizes: "(max-width: 1023px) calc(100vw - 32px), 24vw",
+  arrowIconSize: 20,
+  arrowIconStrokeWidth: 1.75,
 } as const;
 
-export const WORK_ANIMATION_CONFIG = {
-  desktopPinQuery:
-    "(min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-  fallbackAnimatedQuery:
-    "(max-width: 1023px), (max-height: 599px), (hover: none), (pointer: coarse)",
-  headingTriggerStart: "top 80%",
-  headingCharDuration: 0.7,
-  headingCharStagger: 0.025,
-  headingEase: "power3.out",
-  subtitleDuration: 0.55,
-  subtitleOffsetY: 16,
-  scrubDuration: 0.5,
-  enterStart: "top bottom",
-  enterEnd: "top top",
-  placeholderOffsetY: 64,
-  placeholderDuration: 0.45,
-  placeholderStagger: 0.1,
-  initialStart: 0.35,
-  initialDuration: 0.4,
-  initialStagger: 0.1,
-  firstCardPeekStart: 0.72,
-  firstCardPeekDuration: 0.28,
-  firstCardPeekPx: 56,
-  pinStart: "top top",
-  pinEnd: "+=300%",
-  cardStartRotationDeg: 8,
-  cardStartScale: 0.75,
-  cardStartOffsetPaddingPx: 160,
-  cardSlideStarts: [0, 0.08, 0.16] as readonly [number, number, number],
-  cardSlideDuration: 0.44,
-  cardScaleStart: 0.6,
-  cardScaleStagger: 0.06,
-  cardScaleDuration: 0.18,
-  holdStart: 0.9,
-  holdDuration: 0.1,
-  landedProgressThreshold: 0.9,
-  fallbackFadeOffsetY: 28,
-  fallbackFadeDuration: 0.65,
-  fallbackStart: "top 85%",
+export const PROJECT_REVEAL_CONFIG = {
+  desktopQuery: "(min-width: 1024px)",
+  mobileQuery: "(max-width: 1023px)",
+  triggerStart: "top 80%",
+  mobileDurationScale: 0.7,
+  lineDuration: 0.8,
+  lineEase: "power3.out",
+  coverStartOffset: 0.15,
+  coverClipDuration: 1.1,
+  coverImageDuration: 1.3,
+  coverEase: "power3.out",
+  coverHiddenClipPath: "inset(100% 0% 0% 0% round 12px)",
+  coverVisibleClipPath: "inset(0% 0% 0% 0% round 12px)",
+  coverImageStartYPercent: 20,
+  coverImageStartScale: 1.15,
+  textDuration: 1.0,
+  textEase: "power4.out",
+  textStagger: 0.08,
+  textStartYPercent: 110,
+  nameStartOffset: 0.15,
+  metaStartOffset: 0.3,
+  paragraphOneStartOffset: 0.4,
+  paragraphTwoStartOffset: 0.52,
+  buttonStartOffset: 0.65,
+  buttonDuration: 0.75,
+  buttonStartYPercent: 100,
+  reducedFadeDuration: 0.45,
+  reducedFadeEase: "power2.out",
   selectors: {
-    placeholder: "[data-work-placeholder]",
-    initial: "[data-work-initial]",
-    cardEntry: "[data-work-card-entry]",
-    cardMotion: "[data-work-card-motion]",
+    row: "[data-project-row]",
+    line: "[data-row-line]",
+    coverMask: "[data-row-cover-mask]",
+    coverImage: "[data-row-cover-image]",
+    nameOne: "[data-row-name-one]",
+    nameTwo: "[data-row-name-two]",
+    type: "[data-row-type]",
+    feature: "[data-row-feature]",
+    paragraphOne: "[data-row-p1]",
+    paragraphTwo: "[data-row-p2]",
+    buttonMask: "[data-row-button-mask]",
+    button: "[data-row-button]",
   },
 } as const;
 
