@@ -131,6 +131,7 @@ export function MenuLink({
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (external) return;
     event.preventDefault();
+    event.currentTarget.blur();
     onActiveChange(null);
     onNavigate?.();
   };

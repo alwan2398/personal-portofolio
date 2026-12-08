@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MENU_ANIMATION_CONFIG, NAV_THEMES, type NavTheme } from "@/constant";
+import {
+  MENU_ANIMATION_CONFIG,
+  NAV_THEMES,
+  TRANSITION_GRID_CONFIG,
+  type NavTheme,
+} from "@/constant";
 import { useMenuStore } from "@/stores/menu-store";
 
 export function useNavTheme(headerHeightPx = 36): NavTheme {
@@ -42,11 +47,16 @@ export function useNavTheme(headerHeightPx = 36): NavTheme {
     detectTheme();
     window.addEventListener("scroll", detectTheme, { passive: true });
     window.addEventListener("resize", detectTheme);
+    window.addEventListener(TRANSITION_GRID_CONFIG.settledEventName, detectTheme);
     ScrollTrigger.addEventListener("refresh", detectTheme);
 
     return () => {
       window.removeEventListener("scroll", detectTheme);
       window.removeEventListener("resize", detectTheme);
+      window.removeEventListener(
+        TRANSITION_GRID_CONFIG.settledEventName,
+        detectTheme
+      );
       ScrollTrigger.removeEventListener("refresh", detectTheme);
     };
   }, [pathname, headerHeightPx]);

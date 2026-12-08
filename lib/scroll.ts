@@ -11,16 +11,23 @@ export function getLenisInstance(): Lenis | null {
   return lenisInstance;
 }
 
-export function scrollToTarget(target: string) {
+export function scrollToTarget(
+  target: string,
+  options?: { immediate?: boolean }
+) {
   if (typeof window === "undefined") return;
 
   const isReducedMotion = window.matchMedia(
     MEDIA_QUERIES.reducedMotion
   ).matches;
+  const immediate = options?.immediate ?? false;
 
   if (target === ROUTES.topTarget) {
     if (lenisInstance && !isReducedMotion) {
-      lenisInstance.scrollTo(0, { duration: LENIS_CONFIG.scrollToDuration });
+      lenisInstance.scrollTo(0, {
+        duration: LENIS_CONFIG.scrollToDuration,
+        immediate,
+      });
     } else {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
@@ -33,6 +40,7 @@ export function scrollToTarget(target: string) {
   if (lenisInstance && !isReducedMotion) {
     lenisInstance.scrollTo(element, {
       duration: LENIS_CONFIG.scrollToDuration,
+      immediate,
     });
   } else {
     element.scrollIntoView({ behavior: "auto" });

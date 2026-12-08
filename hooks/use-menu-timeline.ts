@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type RefObject } from "react";
-import { useRouter } from "next/navigation";
+import { useTransitionRouter } from "next-transition-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -49,8 +49,9 @@ export function useMenuTimeline({
   overlayRef,
   contentRef,
 }: UseMenuTimelineOptions) {
-  const router = useRouter();
+  const router = useTransitionRouter();
   const isOpen = useMenuStore((state) => state.isOpen);
+  const instantClose = useMenuStore((state) => state.instantClose);
   const closeMenu = useMenuStore((state) => state.close);
   const setActive = useMenuStore((state) => state.setActive);
   const setPendingTarget = useMenuStore((state) => state.setPendingTarget);
@@ -58,7 +59,7 @@ export function useMenuTimeline({
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const restoreFocusRef = useRef(false);
 
-  const finalizeClosed = useCallback(() => {
+  const resetMenuElements = useCallback(() => {
     const pageEl = document.querySelector<HTMLElement>(
       MENU_ANIMATION_CONFIG.pageWrapperSelector
     );
@@ -77,13 +78,22 @@ export function useMenuTimeline({
       gsap.set(backdropEl, { autoAlpha: 0 });
     }
     if (overlayEl) {
+      if (
+        document.activeElement instanceof HTMLElement &&
+        overlayEl.contains(document.activeElement)
+      ) {
+        document.activeElement.blur();
+      }
       gsap.set(overlayEl, { autoAlpha: 0, pointerEvents: "none" });
     }
 
     timelineRef.current?.kill();
     timelineRef.current = null;
-
     setActive(false);
+  }, [backdropRef, overlayRef, contentRef, setActive]);
+
+  const finalizeClosed = useCallback(() => {
+    resetMenuElements();
 
     const lenis = getLenisInstance();
     if (lenis) {
@@ -111,7 +121,7 @@ export function useMenuTimeline({
           : `${ROUTES.home}${pendingTarget}`;
       router.push(destination, { scroll: false });
     }
-  }, [backdropRef, overlayRef, contentRef, router, setActive, setPendingTarget]);
+  }, [resetMenuElements, router, setPendingTarget]);
 
   useEffect(() => {
     const backdropEl = backdropRef.current;
@@ -216,12 +226,22 @@ export function useMenuTimeline({
 
       timelineRef.current = tl;
       tl.play(0);
+    } else if (instantClose) {
+      resetMenuElements();
     } else if (timelineRef.current) {
       timelineRef.current.reverse();
     } else if (useMenuStore.getState().isActive) {
       finalizeClosed();
     }
-  }, [isOpen, backdropRef, overlayRef, contentRef, finalizeClosed]);
+  }, [
+    isOpen,
+    instantClose,
+    backdropRef,
+    overlayRef,
+    contentRef,
+    finalizeClosed,
+    resetMenuElements,
+  ]);
 
   useEffect(() => {
     if (!isOpen) return;

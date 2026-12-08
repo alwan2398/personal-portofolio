@@ -7,6 +7,7 @@ import {
 import { Preloader } from "@/components/layout/preloader";
 import { About } from "@/components/views/about";
 import { Hero } from "@/components/views/hero";
+import { Work } from "@/components/views/work";
 
 const defaultSections = TRANSLATIONS[DEFAULT_LANGUAGE].sections;
 
@@ -17,12 +18,7 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <section
-          id={SECTION_IDS.work}
-          data-nav-theme={NAV_THEMES.light}
-          aria-label={defaultSections.work}
-          className="min-h-[100svh] w-full bg-background"
-        />
+        <Work />
         <section
           id={SECTION_IDS.services}
           data-nav-theme={NAV_THEMES.light}

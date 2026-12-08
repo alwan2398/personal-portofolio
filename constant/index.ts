@@ -230,6 +230,12 @@ export interface TranslationDictionary {
     readonly photoAlt: string;
     readonly paragraphs: readonly [string, string, string, string];
   };
+  readonly work: {
+    readonly subtitle: string;
+    readonly viewProject: string;
+    readonly backToWork: string;
+    readonly detailPlaceholder: string;
+  };
 }
 
 export const TRANSLATIONS = {
@@ -269,6 +275,12 @@ export const TRANSLATIONS = {
         "Saya selalu lebih suka membangun daripada sekadar membicarakannya. Setiap proyek adalah kesempatan menyelesaikan masalah nyata dengan rapi dan memberi pengalaman yang lebih baik bagi pengguna. Untuk kode yang matang dan produk yang tahan lama.",
       ],
     },
+    work: {
+      subtitle: "Tiga produk, dibangun dari awal sampai jadi.",
+      viewProject: "Lihat Proyek",
+      backToWork: "Kembali ke Karya Pilihan",
+      detailPlaceholder: "Studi kasus proyek ini belum dipublikasikan.",
+    },
   },
   en: {
     introDescription:
@@ -305,6 +317,12 @@ export const TRANSLATIONS = {
         "Lately, I have focused on combining product engineering with AI. I built Winkly, an AI companion app using React Native, Expo, and Convex, shipping it as an Android APK. I am also studying Information Systems at Universitas Terbuka.",
         "I have always preferred building over talking about it. Every project is a chance to solve a real problem cleanly and craft a better experience for the user. Here is to thoughtful code and products built to last.",
       ],
+    },
+    work: {
+      subtitle: "Three products, built end to end.",
+      viewProject: "View Project",
+      backToWork: "Back to Selected Work",
+      detailPlaceholder: "This project case study is not published yet.",
     },
   },
 } as const satisfies Record<Language, TranslationDictionary>;
@@ -404,7 +422,6 @@ export const MENU_SMALL_LINKS = [
   { id: "whatsapp", key: "whatsapp", target: WHATSAPP_URL, external: true },
 ] as const;
 
-
 export const ABOUT_COPY = {
   headlineAria: "A quick look at who I am",
   headlineLines: ["A QUICK", "LOOK AT", "WHO I AM"],
@@ -444,4 +461,112 @@ export const ABOUT_LETTER_CONFIG = {
     "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")",
   creaseGradient:
     "linear-gradient(to bottom, rgba(26, 26, 30, 0.1) 0%, rgba(26, 26, 30, 0.03) 38%, rgba(255, 255, 255, 0.9) 58%, rgba(255, 255, 255, 0) 100%)",
+} as const;
+
+export const PROJECTS = [
+  {
+    slug: "volcut-barbershop",
+    nameLineOne: "Volcut",
+    nameLineTwo: "Barbershop",
+    category: "Landing Page",
+    coverSrc: "/projects/volcut.webp",
+    coverAlt: "Volcut Barbershop landing page preview",
+    initial: "V",
+  },
+  {
+    slug: "love-ai",
+    nameLineOne: "Love AI",
+    nameLineTwo: "Chat Companion",
+    category: "Web App",
+    coverSrc: "/projects/love-ai.webp",
+    coverAlt: "Love AI web application preview",
+    initial: "L",
+  },
+  {
+    slug: "winkly-ai",
+    nameLineOne: "Winkly AI",
+    nameLineTwo: "Chatting App",
+    category: "Mobile App",
+    coverSrc: "/projects/winkly.webp",
+    coverAlt: "Winkly AI mobile application preview",
+    initial: "W",
+  },
+] as const;
+
+export type ProjectItem = (typeof PROJECTS)[number];
+
+export const WORK_COPY = {
+  heading: "Selected Work",
+  coverSizes: "(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw",
+  buttonIconSize: 15,
+  buttonIconStrokeWidth: 2,
+} as const;
+
+export const WORK_ANIMATION_CONFIG = {
+  desktopPinQuery:
+    "(min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  fallbackAnimatedQuery:
+    "(max-width: 1023px), (max-height: 599px), (hover: none), (pointer: coarse)",
+  headingTriggerStart: "top 80%",
+  headingCharDuration: 0.7,
+  headingCharStagger: 0.025,
+  headingEase: "power3.out",
+  subtitleDuration: 0.55,
+  subtitleOffsetY: 16,
+  scrubDuration: 0.5,
+  enterStart: "top bottom",
+  enterEnd: "top top",
+  placeholderOffsetY: 64,
+  placeholderDuration: 0.45,
+  placeholderStagger: 0.1,
+  initialStart: 0.35,
+  initialDuration: 0.4,
+  initialStagger: 0.1,
+  firstCardPeekStart: 0.72,
+  firstCardPeekDuration: 0.28,
+  firstCardPeekPx: 56,
+  pinStart: "top top",
+  pinEnd: "+=300%",
+  cardStartRotationDeg: 8,
+  cardStartScale: 0.75,
+  cardStartOffsetPaddingPx: 160,
+  cardSlideStarts: [0, 0.08, 0.16] as readonly [number, number, number],
+  cardSlideDuration: 0.44,
+  cardScaleStart: 0.6,
+  cardScaleStagger: 0.06,
+  cardScaleDuration: 0.18,
+  holdStart: 0.9,
+  holdDuration: 0.1,
+  landedProgressThreshold: 0.9,
+  fallbackFadeOffsetY: 28,
+  fallbackFadeDuration: 0.65,
+  fallbackStart: "top 85%",
+  selectors: {
+    placeholder: "[data-work-placeholder]",
+    initial: "[data-work-initial]",
+    cardEntry: "[data-work-card-entry]",
+    cardMotion: "[data-work-card-motion]",
+  },
+} as const;
+
+export const TRANSITION_GRID_CONFIG = {
+  desktopQuery: "(min-width: 768px)",
+  desktop: {
+    rows: 4,
+    cols: 16,
+  },
+  mobile: {
+    rows: 6,
+    cols: 8,
+  },
+  blockDuration: 0.6,
+  blockEase: "power3.out",
+  blockStaggerEach: 0.025,
+  reducedDuration: 0.3,
+  reducedEase: "power2.out",
+  labelFadeInDuration: 0.2,
+  labelHoldDuration: 0.15,
+  labelFadeOutDuration: 0.25,
+  resizeDebounceMs: 150,
+  settledEventName: "route-transition-settled",
 } as const;

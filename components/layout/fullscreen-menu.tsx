@@ -88,7 +88,7 @@ export function FullscreenMenu() {
         role="dialog"
         aria-modal="true"
         aria-label={t.menuDialogAria}
-        aria-hidden={!isOpen}
+        inert={!isOpen}
         data-fullscreen-menu
         className="pointer-events-none fixed inset-0 z-40 overflow-y-auto opacity-0 invisible"
         style={{ perspective: `${MENU_ANIMATION_CONFIG.perspectivePx}px` }}

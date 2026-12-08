@@ -4,6 +4,7 @@ import { Newsreader, Plus_Jakarta_Sans, PT_Serif } from "next/font/google";
 import { DEFAULT_LANGUAGE, SITE_METADATA } from "@/constant";
 import { AppChrome } from "@/components/layout/app-chrome";
 import { IntroGuard } from "@/components/layout/intro-guard";
+import { TransitionProvider } from "@/providers/transition-provider";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -39,12 +40,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-primary">
         <Suspense fallback={null}>
-          <IntroGuard />
-          <AppChrome />
+          <TransitionProvider>
+            <IntroGuard />
+            <AppChrome />
+            <div data-page-wrapper className="flex min-h-full flex-1 flex-col">
+              {children}
+            </div>
+          </TransitionProvider>
         </Suspense>
-        <div data-page-wrapper className="flex min-h-full flex-1 flex-col">
-          {children}
-        </div>
       </body>
     </html>
   );

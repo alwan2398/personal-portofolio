@@ -13,6 +13,7 @@ import {
 } from "@/lib/scroll";
 import { useIntroStore } from "@/stores/intro-store";
 import { useMenuStore } from "@/stores/menu-store";
+import { useTransitionStore } from "@/stores/transition-store";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,11 +22,15 @@ export function useLenis() {
   const hasPlayed = useIntroStore((state) => state.hasPlayed);
   const isMenuOpen = useMenuStore((state) => state.isOpen);
   const isMenuActive = useMenuStore((state) => state.isActive);
+  const isTransitioning = useTransitionStore((state) => state.isTransitioning);
   const pendingTarget = useMenuStore((state) => state.pendingTarget);
   const setPendingTarget = useMenuStore((state) => state.setPendingTarget);
 
   const isScrollBlocked =
-    (pathname === ROUTES.home && !hasPlayed) || isMenuOpen || isMenuActive;
+    (pathname === ROUTES.home && !hasPlayed) ||
+    isMenuOpen ||
+    isMenuActive ||
+    isTransitioning;
 
   useEffect(() => {
     const motionQuery = window.matchMedia(MEDIA_QUERIES.reducedMotion);
@@ -98,17 +103,36 @@ export function useLenis() {
   }, [isScrollBlocked]);
 
   useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
+    let rafTwo = 0;
+    const rafOne = window.requestAnimationFrame(() => {
+      rafTwo = window.requestAnimationFrame(() => {
+        getLenisInstance()?.resize();
+        ScrollTrigger.refresh();
+        if (
+          pathname === ROUTES.home &&
+          !isScrollBlocked &&
+          !useMenuStore.getState().pendingTarget &&
+          window.location.hash
+        ) {
+          scrollToTarget(window.location.hash, { immediate: true });
+          ScrollTrigger.update();
+        }
+      });
     });
-    return () => window.cancelAnimationFrame(rafId);
-  }, [pathname]);
+    return () => {
+      window.cancelAnimationFrame(rafOne);
+      if (rafTwo) {
+        window.cancelAnimationFrame(rafTwo);
+      }
+    };
+  }, [pathname, isScrollBlocked]);
 
   useEffect(() => {
     if (
       !pendingTarget ||
       isMenuOpen ||
       isMenuActive ||
+      isTransitioning ||
       pathname !== ROUTES.home
     ) {
       return;
@@ -133,5 +157,12 @@ export function useLenis() {
         window.cancelAnimationFrame(rafTwo);
       }
     };
-  }, [pendingTarget, isMenuOpen, isMenuActive, pathname, setPendingTarget]);
+  }, [
+    pendingTarget,
+    isMenuOpen,
+    isMenuActive,
+    isTransitioning,
+    pathname,
+    setPendingTarget,
+  ]);
 }

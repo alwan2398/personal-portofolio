@@ -39,7 +39,7 @@ export function Navbar() {
     : "focus-visible:outline-electric";
 
   const handleLogoClick = () => {
-    if (isOpen) {
+    if (isOpen && pathname === ROUTES.home) {
       setPendingTarget(ROUTES.topTarget);
       closeMenu();
     }
