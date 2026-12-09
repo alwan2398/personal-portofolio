@@ -3,6 +3,7 @@ export const ROUTES = {
   project: "/project",
   aboutAnchor: "#about",
   workAnchor: "#work",
+  workStageAnchor: "#work-stage",
   servicesAnchor: "#services",
   contactAnchor: "#contact",
   topTarget: "top",
@@ -11,6 +12,7 @@ export const ROUTES = {
 export const SECTION_IDS = {
   about: "about",
   work: "work",
+  workStage: "work-stage",
   services: "services",
   contact: "contact",
 } as const;
@@ -61,7 +63,6 @@ export const SOCIAL_LINKS = [
     id: "github",
     label: "GitHub",
     ariaLabel: "GitHub profile",
-    // TODO: replace placeholder with real GitHub URL
     href: "https://github.com/alwan2398",
     icon: ICON_PATHS.github,
   },
@@ -69,7 +70,6 @@ export const SOCIAL_LINKS = [
     id: "instagram",
     label: "Instagram",
     ariaLabel: "Instagram profile",
-    // TODO: replace placeholder with real Instagram URL
     href: "https://www.instagram.com/alwan.balweel",
     icon: ICON_PATHS.instagram,
   },
@@ -77,7 +77,6 @@ export const SOCIAL_LINKS = [
     id: "linkedin",
     label: "LinkedIn",
     ariaLabel: "LinkedIn profile",
-    // TODO: replace placeholder with real LinkedIn URL
     href: "https://www.linkedin.com/in/muhamad-alwan-sholeh-66ab7a330/",
     icon: ICON_PATHS.linkedin,
   },
@@ -91,14 +90,12 @@ export const MOBILE_MENU_SOCIAL_LINKS = [
     id: "threads",
     label: "Threads",
     ariaLabel: "Threads profile",
-    // TODO: replace placeholder with real Threads URL
     href: "https://www.threads.com/@alwan.balweel/",
     icon: ICON_PATHS.threads,
   },
   SOCIAL_LINKS[2],
 ] as const;
 
-// TODO: replace placeholder with real WhatsApp phone number
 export const WHATSAPP_URL = "https://wa.link/9487ur" as const;
 
 export const INTRO_EASE = {
@@ -232,7 +229,7 @@ export interface TranslationDictionary {
   };
   readonly work: {
     readonly subtitle: string;
-    readonly viewProjectPrefix: string;
+    readonly viewProject: string;
     readonly backToWork: string;
     readonly detailPlaceholder: string;
   };
@@ -276,8 +273,8 @@ export const TRANSLATIONS = {
       ],
     },
     work: {
-      subtitle: "Tiga produk, dibangun dari awal sampai jadi.",
-      viewProjectPrefix: "Lihat proyek",
+      subtitle: "Empat proyek, dibangun dari awal sampai jadi.",
+      viewProject: "Lihat proyek",
       backToWork: "Kembali ke Karya Pilihan",
       detailPlaceholder: "Studi kasus proyek ini belum dipublikasikan.",
     },
@@ -319,8 +316,8 @@ export const TRANSLATIONS = {
       ],
     },
     work: {
-      subtitle: "Three products, built end to end.",
-      viewProjectPrefix: "View project",
+      subtitle: "Four projects, built end to end.",
+      viewProject: "View project",
       backToWork: "Back to Selected Work",
       detailPlaceholder: "This project case study is not published yet.",
     },
@@ -407,7 +404,7 @@ export const MENU_ANIMATION_CONFIG = {
 
 export const MENU_MAIN_LINKS = [
   { id: "about", key: "about", target: ROUTES.aboutAnchor },
-  { id: "projects", key: "projects", target: ROUTES.workAnchor },
+  { id: "projects", key: "projects", target: ROUTES.workStageAnchor },
   { id: "services", key: "services", target: ROUTES.servicesAnchor },
 ] as const;
 
@@ -467,143 +464,207 @@ export const PROJECTS = [
   {
     slug: "volcut-barbershop",
     nameLineOne: "Volcut Barbershop",
-    nameLineTwo: "Modern Website",
+    nameLineTwo: "Cinematic Landing Page",
+    cardColor: "electric",
+    textColor: "white",
+    github: "https://github.com/alwan2398/website-barbershop-voolcut",
     coverSrc: "/projects/volcut.webp",
     coverAlt: {
-      en: "Volcut Barbershop landing page showcase",
-      id: "Tampilan landing page Volcut Barbershop",
+      en: "Volcut Barbershop dark cinematic landing page preview",
+      id: "Pratinjau landing page sinematik Volcut Barbershop",
     },
     type: {
       en: "Landing Page",
       id: "Landing Page",
     },
+    summary: {
+      en: "Barbershops often look generic on social media and fail to show their craft online. I built a cinematic landing page for Volcut using Vanilla JavaScript, GSAP, and ScrollReveal.js. Visitors feel the shop's atmosphere from the first scroll and move straight to services and contact.",
+      id: "Banyak barbershop hanya mengandalkan media sosial statis, sehingga karakter layanannya kurang terasa. Saya membangun landing page sinematik untuk Volcut dengan Vanilla JavaScript, GSAP, dan ScrollReveal.js. Pengunjung langsung merasakan nuansa barbershop sejak scroll pertama dan terarah menuju layanan hingga kontak.",
+    },
     features: {
-      en: ["Online Booking CTA", "Services & Pricing", "Gallery & Location"],
-      id: ["CTA Booking Online", "Layanan & Harga", "Galeri & Lokasi"],
+      en: ["GSAP Scroll Motion", "8-Section Layout", "GPU-Accelerated UI"],
+      id: ["Animasi Scroll GSAP", "Struktur 8 Section", "UI Akselerasi GPU"],
     },
     paragraphs: {
       en: [
-        "A modern landing page for Volcut Barbershop that presents its services, pricing, and character in one clear scroll. Visitors can go from first look to booking without friction.",
-        "I handled the design and development, from layout and animation to responsive behavior and deployment. The result is a fast, mobile-first site built to make the shop easy to find and book.",
+        "Eight semantic sections guide visitors from brand story and portfolio work straight to services, barbers, and contact.",
+        "I limited GSAP transitions to transform and opacity so scroll animations run on the GPU without dropping frames on mobile. CSS Variables keep colors and spacing consistent across every screen size.",
       ],
       id: [
-        "Landing page modern untuk Volcut Barbershop yang menampilkan layanan, harga, dan karakter barbershop dalam satu alur scroll yang jelas. Pengunjung bisa langsung dari melihat sampai melakukan booking tanpa hambatan.",
-        "Saya mengerjakan desain dan pengembangannya, dari tata letak dan animasi sampai perilaku responsif dan deployment. Hasilnya situs yang cepat dan mobile-first, dibuat agar barbershop mudah ditemukan dan dipesan.",
+        "Delapan section semantik memandu pengunjung dari cerita brand dan galeri karya menuju daftar layanan, tim barber, hingga kontak.",
+        "Saya membatasi transisi GSAP pada properti transform dan opacity agar animasi tetap ringan di perangkat mobile tanpa penurunan FPS. CSS Variables menjaga warna dan ukuran antarmuka tetap konsisten di semua layar.",
+      ],
+    },
+  },
+  {
+    slug: "waroeng-steak",
+    nameLineOne: "Waroeng Steak",
+    nameLineTwo: "Restaurant Landing Page",
+    cardColor: "lime",
+    textColor: "graphite",
+    github: "https://github.com/alwan2398/waroeng-steak",
+    coverSrc: "/projects/waroeng-steak.webp",
+    coverAlt: {
+      en: "Waroeng Steak dark interactive restaurant landing page preview",
+      id: "Pratinjau landing page restoran interaktif Waroeng Steak",
+    },
+    type: {
+      en: "Landing Page",
+      id: "Landing Page",
+    },
+    summary: {
+      en: "Diners often struggle to find menus and booking info scattered across social media. I built a responsive landing page for Waroeng Steak using Semantic HTML5, CSS3, Vanilla JavaScript, and ScrollReveal.js. Visitors can browse the menu, check events, and reserve a table in one place.",
+      id: "Calon pengunjung sering kesulitan mencari menu dan info reservasi yang tersebar di media sosial. Saya membangun landing page responsif untuk Waroeng Steak dengan Semantic HTML5, CSS3, Vanilla JavaScript, dan ScrollReveal.js. Pengunjung bisa langsung melihat menu, jadwal acara, dan memesan meja di satu tempat.",
+    },
+    features: {
+      en: ["Interactive Menu", "Table Reservation", "Events & Contact"],
+      id: ["Menu Interaktif", "Reservasi Meja", "Acara & Kontak"],
+    },
+    paragraphs: {
+      en: [
+        "Eight modular sections organize the story, menu, events, contact, and table reservation flow, paired with a quick scroll-up button.",
+        "I built the site without heavy frameworks to keep load times fast and animations running at 60fps. CSS Variables handle global theming, while Semantic HTML tags support organic SEO and screen readers.",
+      ],
+      id: [
+        "Delapan section modular menata profil restoran, menu, acara, kontak, hingga alur reservasi meja, lengkap dengan tombol scroll-up.",
+        "Saya membangunnya tanpa framework berat agar waktu muat tetap cepat dan animasi berjalan di 60fps. CSS Variables mempermudah pengaturan tema global, sementara Semantic HTML mendukung SEO organik dan pembaca layar.",
       ],
     },
   },
   {
     slug: "love-ai",
     nameLineOne: "Love AI",
-    nameLineTwo: "Chat Companion",
+    nameLineTwo: "AI Character Companion",
+    cardColor: "orange",
+    textColor: "graphite",
+    github: "https://github.com/alwan2398/ai-roleplay-chat",
     coverSrc: "/projects/love-ai.webp",
     coverAlt: {
-      en: "Love AI web chat companion application showcase",
-      id: "Tampilan aplikasi web teman chat Love AI",
+      en: "Love AI full-stack character chat web application preview",
+      id: "Pratinjau aplikasi web chat karakter Love AI",
     },
     type: {
       en: "SaaS Application",
       id: "Aplikasi SaaS",
     },
+    summary: {
+      en: "Generic AI chats often lose character context across sessions. I built Love AI as a full-stack character companion app using Next.js 16, PostgreSQL, Better Auth, and OpenRouter. Users create custom AI characters and hold personality-driven conversations that persist across visits.",
+      id: "Chat AI biasa sering kehilangan konteks karakter saat sesi berganti. Saya membangun Love AI sebagai aplikasi web teman karakter AI full-stack dengan Next.js 16, PostgreSQL, Better Auth, dan OpenRouter. Pengguna bisa membuat karakter kustom dan mengobrol sesuai kepribadiannya lintas sesi.",
+    },
     features: {
       en: [
-        "AI Chat Companion",
-        "Authentication & Profiles",
-        "Conversation History",
+        "Custom AI Characters",
+        "Personality-Driven Chat",
+        "Auth & Media Uploads",
       ],
-      id: ["Teman Chat AI", "Autentikasi & Profil", "Riwayat Percakapan"],
+      id: [
+        "Karakter AI Kustom",
+        "Chat Berbasis Kepribadian",
+        "Autentikasi & Unggah Media",
+      ],
     },
     paragraphs: {
       en: [
-        "A web-based AI chat companion built for natural, ongoing conversations. Users sign in, continue chats across sessions, and return to a companion that feels consistent.",
-        "I built the full stack, from the chat interface and authentication to the database and AI integration. The focus was a simple interface with reliable behavior behind it.",
+        "Users can browse existing characters or build their own by setting a profile image, backstory, personality, and opening message.",
+        "Each reply combines character traits with conversation history through OpenRouter and Hermes 3 Instruct. NeonDB and Drizzle ORM handle persistent storage, ImageKit manages character uploads, and Better Auth secures user accounts.",
       ],
       id: [
-        "Teman chat AI berbasis web untuk percakapan yang natural dan berkelanjutan. Pengguna masuk, melanjutkan obrolan lintas sesi, dan kembali ke teman yang terasa konsisten.",
-        "Saya membangun full stack-nya, dari antarmuka chat dan autentikasi sampai database dan integrasi AI. Fokusnya antarmuka yang sederhana dengan perilaku yang andal di baliknya.",
+        "Pengguna bisa menjelajahi karakter yang tersedia atau membuat karakter sendiri lengkap dengan foto profil, latar belakang, kepribadian, dan pesan pembuka.",
+        "Setiap balasan menggabungkan sifat karakter dan riwayat obrolan lewat OpenRouter dengan model Hermes 3 Instruct. NeonDB bersama Drizzle ORM menyimpan data persisten, ImageKit mengelola unggahan gambar, dan Better Auth mengamankan akun pengguna.",
       ],
     },
   },
   {
     slug: "winkly-ai",
-    nameLineOne: "Winkly App",
-    nameLineTwo: "AI Companion App",
+    nameLineOne: "Winkly AI",
+    nameLineTwo: "Mobile AI Companion",
+    cardColor: "graphite",
+    textColor: "white",
+    github: "https://github.com/alwan2398/winkly-app",
     coverSrc: "/projects/winkly.webp",
     coverAlt: {
-      en: "Winkly AI Android companion mobile application showcase",
-      id: "Tampilan aplikasi mobile Android teman chat Winkly AI",
+      en: "Winkly AI Android character companion mobile app preview",
+      id: "Pratinjau aplikasi mobile teman karakter Winkly AI di Android",
     },
     type: {
       en: "Mobile Application",
       id: "Aplikasi Mobile",
     },
+    summary: {
+      en: "Web AI chats rarely feel natural on a phone. I built Winkly as a mobile character companion app using React Native, Expo, and Convex, then shipped it as an Android APK. Users discover public characters, keep private ones in Favorites, and chat with realtime sync.",
+      id: "Chat AI berbasis web sering terasa kurang natural saat dipakai di ponsel. Saya membangun Winkly sebagai aplikasi mobile teman karakter AI dengan React Native, Expo, dan Convex, lalu merilisnya sebagai APK Android. Pengguna bisa menjelajahi karakter publik, menyimpan karakter privat di Favorit, dan mengobrol dengan sinkronisasi realtime.",
+    },
     features: {
-      en: ["AI Companion Chat", "Realtime Sync", "Android APK Release"],
-      id: ["Chat Teman AI", "Sinkronisasi Realtime", "Rilis APK Android"],
+      en: [
+        "Public & Private Characters",
+        "Immersive Chat Room",
+        "Android APK Build",
+      ],
+      id: [
+        "Karakter Publik & Privat",
+        "Ruang Chat Imersif",
+        "Rilis APK Android",
+      ],
     },
     paragraphs: {
       en: [
-        "An AI companion app for Android that makes everyday conversation feel personal and effortless. Realtime sync keeps every chat instant and consistent.",
-        "I built it end to end with React Native, Expo, and Convex, and shipped it as an Android APK.",
+        "The chat room sets each character's profile image as a dynamic background, turning standard text threads into a personal mobile experience.",
+        "Clerk secures user accounts, ImageKit delivers character media, and Convex syncs conversations reactively. OpenRouter powers replies with Hermes 3 Instruct using each character's personality, backstory, and chat history.",
       ],
       id: [
-        "Aplikasi teman AI untuk Android yang membuat percakapan sehari-hari terasa personal dan mudah. Sinkronisasi realtime menjaga setiap chat tetap instan dan konsisten.",
-        "Saya membangunnya dari awal sampai akhir dengan React Native, Expo, dan Convex, lalu merilisnya sebagai APK Android.",
+        "Ruang chat menampilkan foto profil karakter sebagai latar belakang dinamis, membuat percakapan di ponsel terasa lebih personal.",
+        "Clerk mengamankan akun pengguna, ImageKit mengelola media karakter, dan Convex menyinkronkan percakapan secara reaktif. OpenRouter menjalankan balasan dengan Hermes 3 Instruct berdasarkan kepribadian, latar belakang, dan riwayat chat tiap karakter.",
       ],
     },
   },
 ] as const;
 
 export type ProjectItem = (typeof PROJECTS)[number];
+export type ProjectCardColor = ProjectItem["cardColor"];
 
 export const WORK_COPY = {
   heading: "Selected Work",
-  coverSizes: "(max-width: 1023px) calc(100vw - 32px), 24vw",
-  arrowIconSize: 20,
+  coverSizes: "(max-width: 1023px) calc(100vw - 64px), 520px",
+  arrowIconSize: 18,
   arrowIconStrokeWidth: 1.75,
 } as const;
 
-export const PROJECT_REVEAL_CONFIG = {
-  desktopQuery: "(min-width: 1024px)",
-  mobileQuery: "(max-width: 1023px)",
+export const WORK_HEADING_ANIMATION_CONFIG = {
   triggerStart: "top 80%",
-  mobileDurationScale: 0.7,
-  lineDuration: 0.8,
-  lineEase: "power3.out",
-  coverStartOffset: 0.15,
-  coverClipDuration: 1.1,
-  coverImageDuration: 1.3,
-  coverEase: "power3.out",
-  coverHiddenClipPath: "inset(100% 0% 0% 0% round 12px)",
-  coverVisibleClipPath: "inset(0% 0% 0% 0% round 12px)",
-  coverImageStartYPercent: 20,
-  coverImageStartScale: 1.15,
-  textDuration: 1.0,
-  textEase: "power4.out",
-  textStagger: 0.08,
-  textStartYPercent: 110,
-  nameStartOffset: 0.15,
-  metaStartOffset: 0.3,
-  paragraphOneStartOffset: 0.4,
-  paragraphTwoStartOffset: 0.52,
-  buttonStartOffset: 0.65,
-  buttonDuration: 0.75,
-  buttonStartYPercent: 100,
-  reducedFadeDuration: 0.45,
-  reducedFadeEase: "power2.out",
+  charDuration: 0.7,
+  charStagger: 0.025,
+  ease: "power3.out",
+  subtitleDuration: 0.55,
+  subtitleOffsetY: 16,
+} as const;
+
+export const CARD_STACK_ANIMATION_CONFIG = {
+  desktopQuery:
+    "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+  mobileQuery: "(max-width: 1023px)",
+  perspectivePx: 1200,
+  stackOffsetY: 24,
+  stackScaleStep: 0.05,
+  exitRotationXDeg: 55,
+  exitYStageFactor: 1.1,
+  scrub: 0.3,
+  pinStart: "top top",
+  scrollPerCardPercent: 100,
+  restProgressEpsilon: 0.001,
+  exitCompleteEpsilon: 0.999,
+  frontHandoffProgress: 0.45,
+  mobileFrontViewportRatio: 0.35,
+  resizeDebounceMs: 150,
+  refreshPriority: -1,
+  maxCardHeightPx: 560,
+  viewportHeightReservePx: 160,
+  minCardHeightCapPx: 320,
+  mobileStickyReservePx: 16,
+  mobileFallbackHeaderPx: 64,
   selectors: {
-    row: "[data-project-row]",
-    line: "[data-row-line]",
-    coverMask: "[data-row-cover-mask]",
-    coverImage: "[data-row-cover-image]",
-    nameOne: "[data-row-name-one]",
-    nameTwo: "[data-row-name-two]",
-    type: "[data-row-type]",
-    feature: "[data-row-feature]",
-    paragraphOne: "[data-row-p1]",
-    paragraphTwo: "[data-row-p2]",
-    buttonMask: "[data-row-button-mask]",
-    button: "[data-row-button]",
+    item: "[data-project-stack-item]",
+    card: "[data-project-card]",
+    header: "[data-site-header]",
   },
 } as const;
 

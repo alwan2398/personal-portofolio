@@ -25,7 +25,7 @@ export function CursorImage({ cardRef, activeIndex }: CursorImageProps) {
             src={src}
             alt=""
             fill
-            preload
+            loading="eager"
             sizes={HERO_CURSOR_CONFIG.imageSizes}
             className={cn(
               "object-cover object-top",

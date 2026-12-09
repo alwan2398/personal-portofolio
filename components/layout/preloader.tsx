@@ -84,7 +84,6 @@ export function Preloader() {
                     src={src}
                     alt=""
                     fill
-                    preload
                     sizes={INTRO_IMAGE_SIZES}
                     className="object-cover object-top"
                   />
